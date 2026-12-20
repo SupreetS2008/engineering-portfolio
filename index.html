@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101319">
+<meta name="description" content="Fly through Supreet Sudharshana’s engineering portfolio.">
+<title>Supreet Sudharshana | Engineering Portfolio</title>
+<link rel="preload" as="image" href="./assets/teton-golden-hour.jpg">
+<link rel="stylesheet" href="style.css?v=7954b212a2">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
+<script type="module" src="flight.mjs?v=201a1d20a6"></script>
+<style>.touch-yaw{display:none}.flight-tools button[data-hold],#boost{touch-action:none}button[data-hold][aria-pressed=true]{color:#10201a;background:#baff88}@media(pointer:coarse){.touch-yaw{display:flex;gap:.2rem}.flight-tools{flex-wrap:wrap;max-width:calc(100vw - 1.5rem)}}@media(max-width:500px) and (pointer:coarse){.flight-tools{top:4.4rem;bottom:auto}.touch-yaw button{min-height:36px}}</style>
+</head>
+<body>
+<canvas id="terrain" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="aircraft" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<canvas id="hud-canvas" aria-hidden="true"></canvas>
+<div class="optics" aria-hidden="true"></div>
+<div id="letterbox" aria-hidden="true"><div></div><div></div></div>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Supreet Sudharshana home"><span class="insignia" aria-hidden="true">⌖</span> SUPREET S.</a>
+  <span class="edition">ENGINEERING PORTFOLIO</span>
+  <span class="location">GRAND TETON · WYOMING</span>
+  <div class="utilities"><button id="sound" aria-pressed="false" type="button">Enable sound</button><button id="motion" type="button">Pause motion</button><button id="replay" type="button" hidden>Replay intro</button></div>
+</header>
+<main>
+  <section id="intro" class="intro" aria-labelledby="intro-title">
+    <div class="signal"><i></i> <span id="race-label">DOGFIGHT INTRO</span></div>
+    <h1 id="intro-title">SUPREET <em>SUDHARSHANA</em></h1>
+    <p>Engineering at Texas A&amp;M</p>
+    <div class="race-actions"><button class="primary" id="enter" type="button">Skip to portfolio</button></div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </section>
+  <div id="portfolio" class="portfolio" hidden>
+    <div class="flight-tools" aria-label="Flight controls"><label class="throttle" for="throttle">Throttle <output id="throttle-value" for="throttle">64%</output><input id="throttle" type="range" min="0" max="100" step="1" value="64"></label><button type="button" id="reset-flight" aria-keyshortcuts="R">Reset</button><button type="button" id="view" aria-keyshortcuts="C">Exterior view</button><button type="button" id="cockpit-boost" data-hold="boost" aria-pressed="false">Boost</button><button type="button" data-hold="brake" aria-pressed="false">Airbrake</button><span class="touch-yaw"><button data-hold="left" aria-label="Yaw left">Yaw −</button><button data-hold="right" aria-label="Yaw right">Yaw +</button></span></div>
+    <div id="flight-hud" aria-hidden="true"><span id="cockpit-jet"></span><span id="cockpit-speed"></span><span id="cockpit-altitude"></span></div>
+    <div class="flight-label" aria-hidden="true"><span>⌖</span><span id="flight-name">ARCHER</span></div>
+    <div class="heading-tape" aria-hidden="true"><span>270</span><span id="heading">285°</span><span>300</span></div>
+    <div class="radar" aria-hidden="true"><span>N</span><span class="radar-sweep"></span><span class="radar-own">▴</span></div>
+    <section class="brief" aria-labelledby="section-title">
+      <div class="signal"><i></i> <span id="section-kicker"></span></div>
+      <h1 id="section-title" tabindex="-1"></h1>
+      <p id="section-copy"></p>
+      <button class="primary" type="button" id="detail"></button>
+    </section>
+    <section id="cockpit" aria-label="Project cockpit" hidden>
+      <div class="visor-hud" aria-hidden="true"><span>◂ · · · + · · · ▸</span><span>43°44′ N &nbsp; 110°48′ W</span></div>
+      <div class="instrument">
+        <div class="instrument-label"><span>PROJECT SELECT</span><span>● ACTIVE</span></div>
+        <div class="instrument-buttons" role="group" aria-label="Project selector">
+          <button data-project="0" type="button" aria-pressed="true">REDstone</button>
+          <button data-project="1" type="button" aria-pressed="false">AgriScout</button>
+          <button data-project="2" type="button" aria-pressed="false">BEST Robotics</button>
+        </div>
+        <div id="project-readout" aria-live="polite"><h1 id="project-title"></h1><p id="project-copy"></p></div>
+        <button id="project-detail" type="button">Open project</button>
+      </div>
+    </section>
+    <aside class="telemetry" aria-label="Flight simulator telemetry">
+      <div class="signal"><i></i> <span id="flight-status">IN FLIGHT</span></div>
+      <div class="readout"><strong id="speed">420</strong><span>KTS</span></div>
+      <button type="button" id="boost" data-hold="boost" aria-keyshortcuts="Shift">Boost <kbd>Shift</kbd></button>
+    </aside>
+    <nav class="stations" aria-label="Portfolio sections">
+      <button data-section="home" type="button"><span>01</span> Home</button>
+      <button data-section="projects" type="button"><span>02</span> Projects</button>
+      <button data-section="experience" type="button"><span>03</span> Experience</button>
+      <button data-section="contact" type="button"><span>04</span> Contact</button>
+    </nav>
+    <div class="controls"><a href="credits.html" target="_blank" rel="noopener">Asset credits</a><span><span id="steering-hint">Cursor or WASD to fly</span></span><span><kbd>1–4</kbd> Change section</span></div>
+  </div>
+</main>
+<dialog id="dossier" aria-labelledby="dossier-title">
+  <div class="dialog-head"><h2 id="dossier-title"></h2><form method="dialog"><button aria-label="Close details" type="submit">✕</button></form></div>
+  <div id="dossier-copy"></div>
+</dialog>
+</body>
+</html>

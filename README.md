@@ -1,28 +1,37 @@
-# Flightline | Interactive engineering portfolio
+# Flightline · Interactive Engineering Portfolio
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs) ![Status](https://img.shields.io/badge/Status-Prototype-orange?style=flat-square)
+An interactive, flight-themed personal portfolio that uses browser-based graphics to present engineering projects and experience.
 
-**A flight-themed portfolio that combines real-time 3D graphics with an engineering project showcase.**
+## Overview
 
-## Design goals
+Flightline combines an animated introduction with an interactive portfolio organized into home, projects, experience, and contact sections. Its flight environment includes aircraft visualization, terrain, a heads-up display, camera controls, and audio. This is an entertainment and visualization prototype, not a validated flight-dynamics model or training simulator.
 
-- Make engineering projects and experience discoverable through an interactive flight environment.
-- Develop browser-based graphics, flight controls, camera behavior, and instrument-style feedback.
-- Offer an accessible alternative to the animated introduction with navigation and motion controls.
+## Run locally
 
-## Architecture
+Start a local static server from the repository root:
 
-| Layer | Responsibility |
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 in a current desktop browser with WebGL support. Use the on-screen flight controls and section navigation; keyboard shortcuts are displayed in the interface. Reduced-motion and sound controls are available.
+
+## Code map
+
+| Component | Purpose |
 | --- | --- |
-| Interface | HTML and CSS; project and experience sections |
-| Application | JavaScript modules; navigation and interaction |
-| Rendering | Three.js and WebGL; aircraft visualization and terrain |
-| Feedback | HUD, camera, animation, and audio |
+| `index.html` / `style.css` | Portfolio structure and presentation |
+| `flight.mjs` | Interactive application and navigation |
+| `portfolio-flight.mjs`, `arcade-flight.mjs` | Flight behavior and camera |
+| `terrain.mjs`, `aircraft.mjs` | Terrain and aircraft rendering |
+| `hud.mjs`, `cinematic.mjs`, `audio.mjs` | Visual/audio feedback |
 
 ## Project status
 
-The local prototype has been developed with AI-assisted iteration. The complete source and licensed asset collection are being prepared for publication; this repository currently documents the design. The prototype is an interactive visualization, not a validated flight simulator.
+Existing local prototype. The current source snapshot is preserved; source syntax was checked during portfolio preparation. Browser behavior and device compatibility should be tested again before a release.
 
-Third-party aircraft models, terrain assets, and libraries retain their original license and attribution requirements.
+## Attribution
 
-[Back to my engineering profile](https://github.com/SupreetS2008)
+See [asset credits](credits.html) for model, terrain, imagery, and library attribution. Third-party assets and dependencies retain their original license terms. Do not assume that a license for an asset extends to all project files.
+
+Built with AI-assisted development and iterative design.
