@@ -2,6 +2,16 @@
 
 An interactive, flight-themed personal portfolio that uses browser-based graphics to present engineering projects and experience.
 
+## Visual preview
+
+![Grand Teton environment artwork used in Flightline](assets/teton-golden-hour.jpg)
+
+| Cockpit overlay | Pilot artwork |
+| --- | --- |
+| ![Cockpit frame asset](assets/raptor-flight-deck.webp) | ![Pilot illustration asset](assets/rialto-pilot.webp) |
+
+These are graphical assets used in the project, not screenshots of a validated simulator. See [asset credits](credits.html) for attribution.
+
 ## Overview
 
 Flightline combines an animated introduction with an interactive portfolio organized into home, projects, experience, and contact sections. Its flight environment includes aircraft visualization, terrain, a heads-up display, camera controls, and audio. This is an entertainment and visualization prototype, not a validated flight-dynamics model or training simulator.
