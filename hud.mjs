@@ -1,5 +1,5 @@
-const green='#acfa76';
-const phosphor='#91f374';
+const green='#a2e1ff';
+const phosphor='#86ceff';
 const tau=Math.PI*2;
 const circle=(ctx,x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,tau);};
 const line=(ctx,points)=>{
@@ -35,7 +35,7 @@ export function drawHud(ctx,w,h,state) {
   ctx.scale(scale,scale);
   ctx.strokeStyle=phosphor;
   ctx.fillStyle=green;
-  ctx.shadowColor='#6aff4c';
+  ctx.shadowColor='#48aaff';
   ctx.shadowBlur=5;
   ctx.lineWidth=1.25;
   ctx.font='14px ui-monospace, monospace';
@@ -92,7 +92,7 @@ export function drawHud(ctx,w,h,state) {
     line(ctx,[[0,-61],[0,61]]);
     const sweep=time*.9;
     const flare=ctx.createConicGradient(sweep,0,0);
-    flare.addColorStop(0,'#a0ff6530');flare.addColorStop(.17,'#a0ff6500');flare.addColorStop(1,'#a0ff6500');
+    flare.addColorStop(0,'#79caff30');flare.addColorStop(.17,'#79caff00');flare.addColorStop(1,'#79caff00');
     circle(ctx,0,0,60);ctx.fillStyle=flare;ctx.fill();
     ctx.fillStyle=green;
     const summitX=-position.east*4.4, summitY=-position.south*4.4;
@@ -146,9 +146,9 @@ export function cockpitHardware(ctx,trim,time,bank,width,height) {
     ctx.fill();ctx.stroke();
     for(let j=0;j<3;j++) for(let i=0;i<4;i++){
       const x=50+i*34,y=534+j*32;
-      ctx.fillStyle=(i===1&&j===0)||(i===3&&j===2)?'#a9ed78':'#253229';
+      ctx.fillStyle=(i===1&&j===0)||(i===3&&j===2)?'#8dd4ff':'#253229';
       ctx.shadowColor=green;
-      ctx.shadowBlur=ctx.fillStyle==='#a9ed78'?9:0;
+      ctx.shadowBlur=ctx.fillStyle==='#8dd4ff'?9:0;
       ctx.fillRect(x,y,24,4);
       ctx.shadowBlur=0;
       ctx.strokeStyle='#303b32';

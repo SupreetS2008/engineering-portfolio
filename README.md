@@ -1,10 +1,10 @@
-# Flightline · Interactive Engineering Portfolio
+# Supreet Sudharshana · Interactive Engineering Portfolio
 
 An interactive, flight-themed personal portfolio that uses browser-based graphics to present engineering projects and experience.
 
 ## Visual preview
 
-![Grand Teton environment artwork used in Flightline](assets/teton-golden-hour.jpg)
+![Grand Teton environment artwork used in the portfolio](assets/teton-golden-hour.jpg)
 
 | Cockpit overlay | Pilot artwork |
 | --- | --- |
@@ -14,7 +14,7 @@ These are graphical assets used in the project, not screenshots of a validated s
 
 ## Overview
 
-Flightline combines an animated introduction with an interactive portfolio organized into home, projects, experience, and contact sections. Its flight environment includes aircraft visualization, terrain, a heads-up display, camera controls, and audio. This is an entertainment and visualization prototype, not a validated flight-dynamics model or training simulator.
+The portfolio combines an animated introduction with an interactive portfolio organized into home, projects, experience, and contact sections. Its flight environment includes aircraft visualization, terrain, a heads-up display, camera controls, and audio. This is an entertainment and visualization prototype, not a validated flight-dynamics model or training simulator.
 
 ## Run locally
 
@@ -38,7 +38,7 @@ Open http://localhost:8000 in a current desktop browser with WebGL support. Use 
 
 ## Project status
 
-Existing local prototype. The current source snapshot is preserved; source syntax was checked during portfolio preparation. Browser behavior and device compatibility should be tested again before a release.
+Personal portfolio using a browser-based interactive flight environment. Aircraft controls and terrain are illustrative, not a validated simulator.
 
 ## Attribution
 

@@ -1,6 +1,6 @@
 import {PortfolioFlight,FlightCamera} from './portfolio-flight.mjs?v=6fecc840f5';
 import { createAircraftRenderer } from './aircraft.mjs?v=c5aefce802';
-import { cockpitHardware, drawGlass, drawHud } from './hud.mjs?v=2ee15d8066';
+import { cockpitHardware, drawGlass, drawHud } from './hud.mjs?v=portfolio20261221';
 import { flightAudio } from './audio.mjs?v=46b417194a';
 import { createTerrain } from './terrain.mjs?v=260c5eae43';
 import { cinematicDuration, drawMovieEffects, flareExposure, movieFrame } from './cinematic.mjs?v=e7e3b14e9d';
@@ -17,12 +17,54 @@ const sections = {
   },
   projects: {
     jet: 'MERIDIAN', kicker: 'SELECTED ENGINEERING PROJECTS', title: 'Projects',
-    copy: 'Student propulsion, an affordable crop-monitoring drone, and competition robots designed and manufactured in the shop.',
+    copy: 'Explore my engineering, software, aerospace and hackathon work from the cockpit.',
     action: 'Explore projects', details: [
-      ['REDstone · Student propulsion', 'Contributed to a student rocket engine design organization at Texas A&M through CAD work and experience with avionics and fluid systems.'],
-      ['AgriScout · Precision agriculture', 'An in-development drone targeting a $750 build with off-the-shelf parts. The FreeCAD airframe uses laser-cut acrylic and 3D-printed ABS for field serviceability. FarmSense, the Python and OpenCV component, is intended to turn crop imagery into actionable crop-health information.'],
-      ['BEST Robotics · Competition design', 'Designed and manufactured custom competition robots using Autodesk Inventor, CNC machinery, and shop tools. Documented design iterations in an award-winning engineering notebook.']
-    ]
+  [
+    "REDstone · Student propulsion",
+    "Develop Python sensor visualization interfaces and virtual Teensy interfaces; contribute to pressure-transducer integration, P&IDs, CAD and ignition-stand work.",
+    null
+  ],
+  [
+    "AgriScout · Precision agriculture",
+    "An in-development drone concept with off-the-shelf components and a serviceable airframe. FarmSense uses Python and OpenCV to explore crop imagery and NDVI analysis.",
+    null
+  ],
+  [
+    "BEST Robotics · Competition design",
+    "Designed and manufactured custom competition robots using Autodesk Inventor and CNC equipment. Documented design iterations in an award-winning engineering notebook.",
+    null
+  ],
+  [
+    "Tilt-wing CAD study · Aerospace",
+    "Digital airframe study for exploring geometry and design tradeoffs. Conceptual only; not flight validated.",
+    "https://github.com/SupreetS2008/tiltwing-cad-study"
+  ],
+  [
+    "SPADE · Texas A&M",
+    "React, TypeScript, Vite and GitHub Actions power the club website, with interactive project models and animated officer cards.",
+    "https://spade-tamu.github.io/"
+  ],
+  [
+    "ZeroBit GPS · iOS development",
+    "SwiftUI, MapKit, Metal and Python prototype exploring iOS UX design and a local development bridge. In development.",
+    null
+  ],
+  [
+    "Frat Flicks · Gesture rhythm game",
+    "Team hackathon project using Godot 4, Python, MediaPipe, OpenCV, and UDP communications.",
+    "https://github.com/NikhilMuvva/frat-flick"
+  ],
+  [
+    "SnoozeLose · Alarm prototype",
+    "Team hackathon prototype exploring interactive alarm dismissal and Pebble, an animated penguin companion, using SwiftUI and Xcode.",
+    "https://github.com/Uma210/SnoozeLose"
+  ],
+  [
+    "RedWing Robotics · Website",
+    "HTML and CSS website for a robotics organization.",
+    "https://github.com/SupreetS2008/Redwing-tech"
+  ]
+]
   },
   experience: {
     jet: 'KESTREL', kicker: 'LEADERSHIP AND HANDS-ON WORK', title: 'Experience',
@@ -39,6 +81,7 @@ const sections = {
     copy: 'I’m interested in engineering internships and opportunities to build and test hardware alongside a team.',
     action: 'Get in touch', details: [
       ['LinkedIn', 'Supreet Sudharshana', 'https://www.linkedin.com/in/supreet-sudharshana/'],
+      ['GitHub', 'Explore my repositories and engineering work.', 'https://github.com/SupreetS2008'],
       ['Site credits', 'Aircraft models and Grand Teton photography', './credits.html']
     ]
   }
@@ -65,9 +108,15 @@ Promise.allSettled([aircraft?.ready,terrain?.settled]).then(() => { flightAssets
 const projectButtons = [...document.querySelectorAll('[data-project]')];
 let selectedProject = 0;
 const projectSummaries = [
-  'CAD, avionics, and fluid systems for student propulsion at Texas A&M.',
-  'A field-serviceable precision agriculture drone targeting a $750 build.',
-  'Competition robots designed in Inventor and fabricated in the shop.'
+  "Rocket engine CAD, avionics, instrumentation and fluid systems at Texas A&M.",
+  "Field-serviceable drone concept targeting a $750 build.",
+  "Competition robots designed in Inventor and fabricated in the shop.",
+  "Conceptual RC tilt-wing airframe geometry and packaging.",
+  "Responsive engineering club website with interactive models.",
+  "Experimental location-testing app for developer-owned devices.",
+  "Webcam-tracked two-finger gestures control a rhythm game.",
+  "Gamified iOS alarm with an animated penguin companion.",
+  "Website presenting a student robotics organization."
 ];
 const nav = [...document.querySelectorAll('[data-section]')];
 const keys = Object.keys(sections);
@@ -229,8 +278,8 @@ function openDossier(title,details) {
     if (href) {
       const link = document.createElement('a');
       link.href = href;
-      link.textContent = body;
-      copy.append(link);
+      link.textContent = /github\.com/.test(href) ? 'View repository ↗' : 'Open link ↗';
+      copy.append(document.createTextNode(body + ' '), link);
     } else copy.textContent = body;
     entry.append(heading, copy);
     return entry;
