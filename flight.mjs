@@ -12,7 +12,7 @@ const sections = {
     action: 'About me', details: [
       ['From robotics to aerospace', 'I got my start designing and machining competition robots in Melissa, Texas. At Texas A&M, I’m building on that experience with REDstone, a student rocket engine design team, where I’ve worked across CAD, avionics, and fluid systems.'],
       ['What I look for in a project', 'I’m drawn to work where the hardware, software, and people using the system all shape the design. That’s what got me interested in developing a precision-agriculture drone around what a grower could afford, repair, and actually use.'],
-      ['Away from the shop', 'I enjoy mountain climbing, PC hardware, anime, and cooking Indian and Italian food. Aerospace mentors in Sigma Gamma Tau helped me find my footing at Texas A&M. Before college, I tutored younger students and helped develop free STEM education materials.']
+      ['Away from the shop', 'I am interested in avionics, autonomous systems, guidance/navigation/control, propulsion, CFD, and instrumentation. I am seeking engineering internships and undergraduate research opportunities.']
     ]
   },
   projects: {
@@ -82,6 +82,8 @@ const sections = {
     action: 'Get in touch', details: [
       ['LinkedIn', 'Supreet Sudharshana', 'https://www.linkedin.com/in/supreet-sudharshana/'],
       ['GitHub', 'Explore my repositories and engineering work.', 'https://github.com/SupreetS2008'],
+      ['Résumé', 'View my current web résumé.', './resume.html'],
+      ['Email', 'Contact me about engineering opportunities.', 'mailto:supreet20@tamu.edu'],
       ['Site credits', 'Aircraft models and Grand Teton photography', './credits.html']
     ]
   }
@@ -107,6 +109,7 @@ let flightAssetsReady = false;
 Promise.allSettled([aircraft?.ready,terrain?.settled]).then(() => { flightAssetsReady = true; });
 const projectButtons = [...document.querySelectorAll('[data-project]')];
 let selectedProject = 0;
+const projectIds = ["redstone","agriscout","best","tiltwing","spade","zerobit","frat-flicks","snoozelose","redwing"];
 const projectSummaries = [
   "Rocket engine CAD, avionics, instrumentation and fluid systems at Texas A&M.",
   "Field-serviceable drone concept targeting a $750 build.",
@@ -262,6 +265,7 @@ function showProject(index) {
   const [title] = sections.projects.details[index];
   byId('project-title').textContent = title;
   byId('project-copy').textContent = projectSummaries[index];
+  byId('full-project').href = './projects/' + projectIds[index] + '.html';
   projectButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
 }
 projectButtons.forEach((button,index) => button.onclick = () => showProject(index));
@@ -304,7 +308,7 @@ function resetSteering() {
 function aimCamera(event) {
   if (paused || byId('dossier').open || !event.isPrimary) return;
   if (event.pointerType === 'touch' && event.pointerId !== touchId) return;
-  if(event.target.closest?.('button,a,input,dialog,.brief,.instrument,.flight-tools,.stations')){resetSteering();return;}
+  if(event.target.closest?.('button,a,input,dialog,.brief,.instrument,.flight-tools,.stations,.top')){resetSteering();return;}
   targetBank = clamp(event.clientX / width * 2 - 1, -1, 1);
   targetPitch = clamp(event.clientY / height * 2 - 1, -1, 1);
 }
@@ -565,6 +569,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+if (!active && prefersReduced.matches) active='home';
 if (active) showSection(active, {updateHash:false});
 updateMotion();
 if (ctx) {
