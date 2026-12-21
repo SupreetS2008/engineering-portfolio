@@ -1,6 +1,6 @@
 import {PortfolioFlight,FlightCamera} from './portfolio-flight.mjs?v=6fecc840f5';
 import { createAircraftRenderer } from './aircraft.mjs?v=c5aefce802';
-import { cockpitHardware, drawGlass, drawHud } from './hud.mjs?v=portfolio20261221';
+import { cockpitHardware, drawGlass, drawHud } from './hud.mjs?v=portfolio20261221c';
 import { flightAudio } from './audio.mjs?v=46b417194a';
 import { createTerrain } from './terrain.mjs?v=260c5eae43';
 import { cinematicDuration, drawMovieEffects, flareExposure, movieFrame } from './cinematic.mjs?v=e7e3b14e9d';
@@ -327,7 +327,7 @@ canvas.addEventListener('lostpointercapture', () => {
 document.documentElement.addEventListener('pointerleave', resetSteering);
 window.addEventListener('blur', resetSteering);
 byId('dossier').addEventListener('close', resetSteering);
-byId('steering-hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Drag the windshield to fly' : 'WASD / arrows to fly · Q/E yaw · Shift boost · Space brake';
+byId('steering-hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Drag the windshield to fly' : 'WASD / arrows · Q/E yaw · Shift boost · Space brake';
 
 function resize() {
   width = innerWidth;

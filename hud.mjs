@@ -1,5 +1,5 @@
-const green='#a2e1ff';
-const phosphor='#86ceff';
+const green='#e0f5ff';
+const phosphor='#b9e8ff';
 const tau=Math.PI*2;
 const circle=(ctx,x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,tau);};
 const line=(ctx,points)=>{
@@ -8,11 +8,14 @@ const line=(ctx,points)=>{
   ctx.stroke();
 };
 
+function hudText(ctx,value,x,y){
+  ctx.save();ctx.shadowBlur=0;ctx.strokeStyle='#061624';ctx.lineWidth=3.3;ctx.lineJoin='round';ctx.strokeText(String(value),x,y);ctx.fillText(String(value),x,y);ctx.restore();
+}
 function tape(ctx,x,value,step,side,label) {
   ctx.strokeRect(x-24,-14,49,28);
   ctx.textAlign='center';
-  ctx.fillText(Math.round(value),x,4);
-  ctx.fillText(label,x,-126);
+  hudText(ctx,Math.round(value),x,4);
+  hudText(ctx,label,x,-126);
   const rail=x+side*34;
   line(ctx,[[rail,-104],[rail,104]]);
   const base=Math.round(value/step)*step;
@@ -21,7 +24,7 @@ function tape(ctx,x,value,step,side,label) {
     const y=-(tick-value)/step*21;
     if(Math.abs(y)>104) continue;
     line(ctx,[[rail,y],[rail-side*(i%2===0?10:5),y]]);
-    if(i%2===0 && Math.abs(y)>23) ctx.fillText(tick,x,y+4);
+    if(i%2===0 && Math.abs(y)>23) hudText(ctx,tick,x,y+4);
   }
   line(ctx,[[x+side*25,-8],[rail,0],[x+side*25,8]]);
 }
@@ -29,27 +32,27 @@ function tape(ctx,x,value,step,side,label) {
 export function drawHud(ctx,w,h,state) {
   const {bank,pitch,heading,speed,altitude,time,jet,mode,boost,throttle,position}=state;
   const mobile=w<760;
-  const scale=Math.min(w/(mobile?580:910),h/810);
+  const scale=Math.min(w/(mobile?650:910),h/810);
   ctx.save();
-  ctx.translate(w*.5,h*(mobile?.33:.385));
+  ctx.translate(w*.5,h*(mobile?.39:.385));
   ctx.scale(scale,scale);
   ctx.strokeStyle=phosphor;
   ctx.fillStyle=green;
-  ctx.shadowColor='#48aaff';
-  ctx.shadowBlur=5;
-  ctx.lineWidth=1.25;
+  ctx.shadowColor='#061725';
+  ctx.shadowBlur=3;
+  ctx.lineWidth=1.7;
   ctx.font='14px ui-monospace, monospace';
   ctx.textAlign='center';
 
   const normalized=((Math.round(heading)%360)+360)%360;
-  ctx.fillText(jet+'   /   '+mode,0,-192);
+  hudText(ctx,jet+'   /   '+mode,0,-192);
   ctx.strokeRect(-24,-163,48,23);
-  ctx.fillText(String(normalized).padStart(3,'0'),0,-147);
+  hudText(ctx,String(normalized).padStart(3,'0'),0,-147);
   for(let i=-9;i<=9;i++){
     if(i===0) continue;
     const x=i*16;
     line(ctx,[[x,-127],[x,-(i%3===0?116:121)]]);
-    if(i%3===0) ctx.fillText(String((Math.round(normalized/10)+i+36)%36).padStart(2,'0'),x,-107);
+    if(i%3===0) hudText(ctx,String((Math.round(normalized/10)+i+36)%36).padStart(2,'0'),x,-107);
   }
 
   tape(ctx,-221,speed,10,1,'IAS / KT');
@@ -64,12 +67,12 @@ export function drawHud(ctx,w,h,state) {
     if(mark===0){line(ctx,[[-153,y],[153,y]]);continue;}
     line(ctx,[[-105,y],[-42,y],[-42,y+(mark>0?7:-7)]]);
     line(ctx,[[105,y],[42,y],[42,y+(mark>0?7:-7)]]);
-    ctx.fillText(String(mark),-121,y+4);ctx.fillText(String(mark),121,y+4);
+    hudText(ctx,String(mark),-121,y+4);hudText(ctx,String(mark),121,y+4);
   }
   ctx.restore();
   if(state.mach!=null){
-    ctx.fillText(state.gLoad.toFixed(1)+' G',-221,132);
-    ctx.fillText('M '+state.mach.toFixed(2),221,132);
+    hudText(ctx,state.gLoad.toFixed(1)+' G',-221,132);
+    hudText(ctx,'M '+state.mach.toFixed(2),221,132);
   }
   const x=0,y=0;
   circle(ctx,x,y,10);ctx.stroke();
@@ -82,7 +85,7 @@ export function drawHud(ctx,w,h,state) {
   ctx.globalAlpha=.72;
   ctx.fillRect(-143,144,Math.min(286,throttle*2.5+boost*110),3);
   ctx.globalAlpha=1;
-  ctx.fillText(state.brake?'AIRBRAKE':boost>.12?'AFTERBURNER':'ENGINE THRUST',0,169);
+  hudText(ctx,state.brake?'AIRBRAKE':boost>.12?'AFTERBURNER':'ENGINE THRUST',0,169);
 
   if(!mobile){
     ctx.save();
@@ -99,7 +102,7 @@ export function drawHud(ctx,w,h,state) {
     ctx.strokeRect(summitX-3,summitY-3,6,6);
     circle(ctx,0,0,3);ctx.fill();
     line(ctx,[[0,0],[Math.sin(heading*Math.PI/180)*12,-Math.cos(heading*Math.PI/180)*12]]);
-    ctx.fillText('NAV',0,82);
+    hudText(ctx,'NAV',0,82);
     ctx.restore();
   }
   ctx.restore();
