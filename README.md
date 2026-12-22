@@ -22,26 +22,19 @@ The portfolio presents recruiter-friendly, accessible project case studies at th
 
 The portfolio combines a static briefing interface with an optional interactive flight experience organized into home, projects, experience, and contact sections. Its flight environment includes aircraft visualization, terrain, a heads-up display, camera controls, and audio. This is an entertainment and visualization prototype, not a validated flight-dynamics model or training simulator.
 
-## Run locally
+## Blueprint site (v2)
 
-Start a local static server from the repository root:
+The main page is a black-and-white blueprint / aerospace design built with Vite + React, Tailwind, Lenis and Motion, using components from [React Bits](https://reactbits.dev) (MagnetLines, Crosshair, DecryptedText, SplitFlapText, ScrollReveal, CountUp, TiltedCard, Radar, Noise) plus the smooth-scroll, bending-marquee and preloader patterns from the SPADE site.
 
-```sh
-python3 -m http.server 8000
-```
+- **Edit content:** `web/src/data.js` holds every project, stat, job and skill.
+- **Edit layout:** `web/src/sections/` (one file per section) and `web/src/components/`.
+- **Develop:** `cd web && npm install && npm run dev`, then open http://localhost:5173.
+- **Build:** `cd web && npm run build`. This writes `index.html` and `build/` into the repository root, which GitHub Pages serves. Commit both.
+- **Preview the build:** from the repository root, `python3 -m http.server 8000` and open http://localhost:8000.
+- **Résumé:** the Résumé buttons print a one-page résumé (print → Save as PDF).
+- **3D blueprints:** `web/src/components/BlueprintJet.jsx` draws any GLB or STL as a hidden-line wireframe. The hero F-22 (`web/public/jets/f22.glb`) is a geometry-only copy of `assets/raptor.glb` made by `node scripts/make-jet-models.mjs` (run in `web/`). REDstone CAD is `web/public/cad/redstone-elysium.stl`; Mach is `Tiltwing_Study.stl` from the tiltwing-cad-study repo.
 
-Open http://localhost:8000 for the portfolio; select Fly or visit http://localhost:8000/fly.html#home in a current browser with WebGL support. Use the on-screen flight controls and section navigation; keyboard shortcuts are displayed in the interface. Reduced-motion and sound controls are available.
-
-## Code map
-
-| Component | Purpose |
-| --- | --- |
-| `index.html`, `briefing.css`, `resume.html`, `projects/` | Accessible portfolio and individual case studies |
-| `fly.html`, `style.css` | Original interactive cockpit and presentation |
-| `flight.mjs` | Interactive application and navigation |
-| `portfolio-flight.mjs`, `arcade-flight.mjs` | Flight behavior and camera |
-| `terrain.mjs`, `aircraft.mjs` | Terrain and aircraft rendering |
-| `hud.mjs`, `cinematic.mjs`, `audio.mjs` | Visual/audio feedback |
+The original 3D flight mode is still available at `fly.html`.
 
 ## Project status
 
