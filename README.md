@@ -2,6 +2,10 @@
 
 An interactive, flight-themed personal portfolio that uses browser-based graphics to present engineering projects and experience.
 
+**[Live portfolio](https://supreets2008.github.io/engineering-portfolio/)** · [Résumé](https://supreets2008.github.io/engineering-portfolio/resume.html) · [Flight experience](https://supreets2008.github.io/engineering-portfolio/fly.html#home)
+
+[![Engineering checks](https://github.com/SupreetS2008/engineering-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/SupreetS2008/engineering-portfolio/actions/workflows/ci.yml)
+
 ## Visual preview
 
 ![Grand Teton environment artwork used in the portfolio](assets/teton-golden-hour.jpg)
@@ -16,7 +20,7 @@ These are graphical assets used in the project, not screenshots of a validated s
 
 [View the engineering portfolio](https://supreets2008.github.io/engineering-portfolio/) · [Enter the flight experience](https://supreets2008.github.io/engineering-portfolio/fly.html#home) · [View résumé](https://supreets2008.github.io/engineering-portfolio/resume.html)
 
-The portfolio presents recruiter-friendly, accessible project case studies at the main URL and preserves the original 3D experience as an optional flight mode. No separate Flightline project is listed.
+The portfolio presents recruiter-friendly, accessible project case studies at the main URL and preserves the original 3D experience as an optional flight mode. The aerospace experience is part of the portfolio, not a separate project.
 
 ## Overview
 
@@ -28,7 +32,7 @@ The main page is a black-and-white blueprint / aerospace design built with Vite 
 
 - **Edit content:** `web/src/data.js` holds every project, stat, job and skill.
 - **Edit layout:** `web/src/sections/` (one file per section) and `web/src/components/`.
-- **Develop:** `cd web && npm install && npm run dev`, then open http://localhost:5173.
+- **Develop:** `cd web && npm ci && npm run dev`, then open http://localhost:5173.
 - **Build:** `cd web && npm run build`. This writes `index.html` and `build/` into the repository root, which GitHub Pages serves. Commit both.
 - **Preview the build:** from the repository root, `python3 -m http.server 8000` and open http://localhost:8000.
 - **Résumé:** the Résumé buttons print a one-page résumé (print → Save as PDF).
@@ -45,3 +49,22 @@ Personal portfolio using a browser-based interactive flight environment. Aircraf
 See [asset credits](credits.html) for model, terrain, imagery, and library attribution. Third-party assets and dependencies retain their original license terms. Do not assume that a license for an asset extends to all project files.
 
 Built with AI-assisted development and iterative design.
+
+## Reproduce and test
+
+Prerequisites: Node.js 24, npm (included with Node), Git, and a modern WebGL-capable browser. No API keys or environment files are required.
+
+```sh
+git clone https://github.com/SupreetS2008/engineering-portfolio.git
+cd engineering-portfolio
+node --test tests/*.test.mjs
+cd web
+npm ci
+npm run dev
+```
+
+The offline regression suite covers fixed-step integration, reset, bounds and finite flight state; it does not validate physical aerodynamics. CI also builds the Vite site. For a production preview run `npm run build` from `web/`, then serve the repository root over HTTP.
+
+## Engineering takeaways
+
+The project separates the visual portfolio from the experimental flight model; the next improvement is broader browser and accessibility regression coverage. Actual flight performance is not claimed.
