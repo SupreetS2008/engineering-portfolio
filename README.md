@@ -8,6 +8,10 @@ An interactive, flight-themed personal portfolio that uses browser-based graphic
 
 ## Visual preview
 
+![REDstone control GUI case-study screenshot](media/redstone-gui-live-data.jpg)
+
+*Actual engineering project interface documented in the portfolio; the following images show the separate flight visualization assets.*
+
 ![Grand Teton environment artwork used in the portfolio](assets/teton-golden-hour.jpg)
 
 | Cockpit overlay | Pilot artwork |
