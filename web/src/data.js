@@ -423,9 +423,9 @@ export const projects = [
       'Wrote the company synopsis: mission, core services, target market, value proposition and business structure.',
       'Defined three services: event photography, event videography with multi-camera coverage and post-production, and pre-event consultation on shot lists and scheduling.',
     ],
-    status: 'Being established as an LLC. Full client galleries are not published here.',
+    status: 'Being established as an LLC. The full film and photo portfolio, with bookings, lives at flicks-focused.github.io.',
     tools: ['Photography', 'Videography', 'Color grading', 'Client planning'],
-    links: [],
+    links: [{ label: 'Visit Flicks_Focused', href: 'https://flicks-focused.github.io/' }],
   },
 ]
 
